@@ -63,7 +63,7 @@ export default function Navbar({
           }}
           className="font-serif text-[22px] sm:text-2xl font-semibold tracking-tight text-[#0B192C] dark:text-[#F5F2EA] whitespace-nowrap shrink-0 transition-opacity hover:opacity-80"
         >
-          Aditi Gore
+          Kavita Deshmukh
         </a>
 
         {/* Zone 2: Clean Single-Line Navigation Links */}

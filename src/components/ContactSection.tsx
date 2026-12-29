@@ -182,7 +182,7 @@ export default function ContactSection({ profile, onOpenEditor }: ContactSection
                 Send an Academic Inquiry
               </h3>
               <p className="mt-2 text-sm text-[#4A596C] dark:text-[#9EB0C5]">
-                Complete the form below to compose a message for Professor Aditi Gore.
+                Complete the form below to compose a message for Professor Kavita Deshmukh.
               </p>
 
               {submitted ? (

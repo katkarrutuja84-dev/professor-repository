@@ -112,7 +112,7 @@ export default function PortraitFrame({
                 fontWeight="500"
                 letterSpacing="4"
               >
-                AG
+                KD
               </text>
             </svg>
 

@@ -90,13 +90,13 @@ export default function ProfileEditorDrawer({
                         className="h-full w-full object-cover object-top"
                       />
                     ) : (
-                      'AG'
+                      'KD'
                     )}
                   </div>
                   <div>
                     <p className="text-sm font-medium">Official Portrait</p>
                     <p className="text-xs text-[#4A596C] dark:text-[#9EB0C5]">
-                      Upload Professor Aditi Gore&apos;s real photograph.
+                      Upload Professor Kavita Deshmukh&apos;s real photograph.
                     </p>
                   </div>
                 </div>

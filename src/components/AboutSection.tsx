@@ -25,7 +25,7 @@ export default function AboutSection({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-10 border-b border-[#D4CEC0] dark:border-[#1E3452]">
           <div>
             <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#0E6B6E] dark:text-[#2CA6A4]">
-              About Professor Aditi Gore
+              About Professor Kavita Deshmukh
             </p>
             <h2 className="mt-2 font-serif text-[clamp(2rem,3.6vw,3.1rem)] font-semibold leading-tight text-[#0B192C] dark:text-[#F5F2EA]">
               Academic Profile &amp; Biography

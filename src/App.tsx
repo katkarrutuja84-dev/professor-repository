@@ -23,9 +23,9 @@ import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 import ProfileEditorDrawer from './components/ProfileEditorDrawer';
 
-const PROFILE_STORAGE_KEY = 'prof_aditi_gore_profile_v1';
-const GALLERY_STORAGE_KEY = 'prof_aditi_gore_user_gallery_v1';
-const THEME_STORAGE_KEY = 'prof_aditi_gore_theme_v1';
+const PROFILE_STORAGE_KEY = 'prof_kavita_deshmukh_profile_v1';
+const GALLERY_STORAGE_KEY = 'prof_kavita_deshmukh_user_gallery_v1';
+const THEME_STORAGE_KEY = 'prof_kavita_deshmukh_theme_v1';
 
 const SECTION_IDS = [
   'home',
