@@ -1,14 +1,19 @@
 import { motion } from 'framer-motion';
 import { ArrowDownRight, ArrowRight, PencilLine } from 'lucide-react';
 import { ProfileData } from '../types/portfolio';
+import PortraitFrame from './PortraitFrame';
 
 interface HeroSectionProps {
   profile: ProfileData;
+  onUploadPortrait: (dataUrl: string) => void;
+  onRemovePortrait: () => void;
   onOpenEditor: () => void;
 }
 
 export default function HeroSection({
   profile,
+  onUploadPortrait,
+  onRemovePortrait,
   onOpenEditor,
 }: HeroSectionProps) {
   const scrollTo = (id: string) => {
@@ -22,13 +27,13 @@ export default function HeroSection({
       className="relative overflow-hidden editorial-surface border-b border-[#E4DFD4] dark:border-[#1E3452]"
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10 pt-10 pb-14 lg:pt-16 lg:pb-20">
-        <div className="max-w-4xl">
-          {/* Typographic Hero Intro */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Left Typographic Column */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col justify-center"
+            className="lg:col-span-7 flex flex-col justify-center"
           >
             <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#0E6B6E] dark:text-[#2CA6A4]">
               {profile.roleTitle}
@@ -38,11 +43,11 @@ export default function HeroSection({
               {profile.fullName}
             </h1>
 
-            <p className="mt-5 font-serif text-[clamp(1.35rem,2.1vw,1.85rem)] italic leading-snug text-[#27384D] dark:text-[#D4DFEA] max-w-3xl">
+            <p className="mt-5 font-serif text-[clamp(1.35rem,2.1vw,1.85rem)] italic leading-snug text-[#27384D] dark:text-[#D4DFEA] max-w-2xl">
               &ldquo;{profile.tagline}&rdquo;
             </p>
 
-            <p className="mt-5 text-[15px] sm:text-base leading-[1.7] text-[#4A596C] dark:text-[#A9B8CA] max-w-2xl">
+            <p className="mt-5 text-[15px] sm:text-base leading-[1.7] text-[#4A596C] dark:text-[#A9B8CA] max-w-xl">
               {profile.heroSummary}
             </p>
 
@@ -84,6 +89,24 @@ export default function HeroSection({
                 My Teaching Philosophy
                 <ArrowDownRight className="h-4 w-4" />
               </button>
+            </div>
+          </motion.div>
+
+          {/* Right Portrait Column */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 lg:pl-4"
+          >
+            <div className="mx-auto max-w-[440px] lg:max-w-none">
+              <PortraitFrame
+                portraitDataUrl={profile.portraitDataUrl}
+                fullName={profile.fullName}
+                onUploadPortrait={onUploadPortrait}
+                onRemovePortrait={onRemovePortrait}
+                aspectClass="aspect-[4/5]"
+              />
             </div>
           </motion.div>
         </div>

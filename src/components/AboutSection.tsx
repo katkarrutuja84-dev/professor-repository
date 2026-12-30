@@ -1,14 +1,19 @@
 import { motion } from 'framer-motion';
 import { PencilLine } from 'lucide-react';
 import { ProfileData } from '../types/portfolio';
+import PortraitFrame from './PortraitFrame';
 
 interface AboutSectionProps {
   profile: ProfileData;
+  onUploadPortrait: (dataUrl: string) => void;
+  onRemovePortrait: () => void;
   onOpenEditor: () => void;
 }
 
 export default function AboutSection({
   profile,
+  onUploadPortrait,
+  onRemovePortrait,
   onOpenEditor,
 }: AboutSectionProps) {
   const credentialRows = [
@@ -42,14 +47,25 @@ export default function AboutSection({
         </div>
 
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Credentials Table */}
+          {/* Left Column: Portrait Pedestal + Credentials Table */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.55 }}
-            className="lg:col-span-5"
+            className="lg:col-span-5 space-y-8"
           >
+            <div className="max-w-[360px]">
+              <PortraitFrame
+                portraitDataUrl={profile.portraitDataUrl}
+                fullName={profile.fullName}
+                onUploadPortrait={onUploadPortrait}
+                onRemovePortrait={onRemovePortrait}
+                aspectClass="aspect-[4/5]"
+                compact
+              />
+            </div>
+
             <dl className="divide-y divide-[#D4CEC0] dark:divide-[#1E3452] border-y border-[#D4CEC0] dark:border-[#1E3452]">
               {credentialRows.map((row) => (
                 <div key={row.label} className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 py-3.5">

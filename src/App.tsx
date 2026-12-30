@@ -23,7 +23,7 @@ import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 import ProfileEditorDrawer from './components/ProfileEditorDrawer';
 
-const PROFILE_STORAGE_KEY = 'prof_kavita_deshmukh_profile_v1';
+const PROFILE_STORAGE_KEY = 'prof_kavita_deshmukh_profile_v2';
 const GALLERY_STORAGE_KEY = 'prof_kavita_deshmukh_user_gallery_v1';
 const THEME_STORAGE_KEY = 'prof_kavita_deshmukh_theme_v1';
 
@@ -129,6 +129,14 @@ export default function App() {
     return () => observers.forEach((o) => o.disconnect());
   }, []);
 
+  const handleUploadPortrait = (dataUrl: string) => {
+    setProfile((prev) => ({ ...prev, portraitDataUrl: dataUrl }));
+  };
+
+  const handleRemovePortrait = () => {
+    setProfile((prev) => ({ ...prev, portraitDataUrl: null }));
+  };
+
   const handleResetProfile = () => {
     setProfile(DEFAULT_PROFILE);
   };
@@ -163,10 +171,14 @@ export default function App() {
         <main id="main-content">
           <HeroSection
             profile={profile}
+            onUploadPortrait={handleUploadPortrait}
+            onRemovePortrait={handleRemovePortrait}
             onOpenEditor={() => setEditorOpen(true)}
           />
           <AboutSection
             profile={profile}
+            onUploadPortrait={handleUploadPortrait}
+            onRemovePortrait={handleRemovePortrait}
             onOpenEditor={() => setEditorOpen(true)}
           />
           <AcademicJourneySection />

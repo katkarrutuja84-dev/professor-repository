@@ -24,7 +24,7 @@ export const DEFAULT_PROFILE: ProfileData = {
   email: '',
   phone: '',
   linkedinUrl: '',
-  portraitDataUrl: null,
+  portraitDataUrl: '/src/assets/images/professor_portrait_kavita_1798641926311.jpg',
   bioParagraphs: [
     'Professor Kavita Deshmukh is an academic professional dedicated to fostering thoughtful, compassionate, and rigorous learning in medical education. Her work centers on helping learners translate foundational theory into ethical, reflective understanding.',
     'This portfolio gathers her evolving academic profile, teaching philosophy, areas of educational expertise, scholarly engagements, and commitment to student mentorship. Specific institutional appointments, academic degrees, and publication records remain ready for verified updates through the Profile Editor.',
